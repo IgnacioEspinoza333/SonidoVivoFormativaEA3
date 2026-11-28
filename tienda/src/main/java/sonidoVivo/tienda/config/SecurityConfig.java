@@ -46,10 +46,14 @@ public class SecurityConfig {
                     "/swagger-ui.html",
                     "/error"
                 ).permitAll()
-                // Comprar: pueden USER y ADMIN (debe ir antes de la regla general de POST)
-                .requestMatchers(HttpMethod.POST, "/api/ventas/comprar").hasAnyRole("USER", "ADMIN")
-                // Consultar (GET): pueden USER y ADMIN
-                .requestMatchers(HttpMethod.GET, "/api/**").hasAnyRole("USER", "ADMIN")
+                // Peticiones previas (preflight) que envía el navegador por CORS
+                .requestMatchers(HttpMethod.OPTIONS, "/api/**").permitAll()
+                // El catálogo es público: cualquier visitante puede ver los productos (solo lectura)
+                .requestMatchers(HttpMethod.GET, "/api/productos", "/api/productos/**").permitAll()
+                // Comprar es público: se puede pagar sin iniciar sesión (debe ir antes de la regla general de POST)
+                .requestMatchers(HttpMethod.POST, "/api/ventas/comprar").permitAll()
+                // Clientes y ventas contienen datos personales: solo los puede consultar el ADMIN
+                .requestMatchers(HttpMethod.GET, "/api/**").hasRole("ADMIN")
                 // Crear, actualizar y eliminar: solo ADMIN
                 .requestMatchers(HttpMethod.POST, "/api/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PUT, "/api/**").hasRole("ADMIN")

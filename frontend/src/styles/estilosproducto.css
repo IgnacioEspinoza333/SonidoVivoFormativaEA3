@@ -1,0 +1,254 @@
+/* ==========================================================================
+   DETALLE DE PRODUCTO (producto.html)
+   ========================================================================== */
+
+/* Contenedor general de la página */
+#contenido-producto {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    color: var(--color-texto);
+}
+
+/* Migas de pan (breadcrumbs) de navegación */
+.migas-de-pan {
+    font-size: 0.9rem;
+    color: var(--color-texto-atenuado);
+    margin-bottom: 2rem;
+}
+.migas-de-pan a {
+    color: #e50914;
+    text-decoration: none;
+}
+.migas-de-pan a:hover {
+    text-decoration: underline;
+}
+
+/* Layout principal: galería a la izquierda, información a la derecha */
+.detalle-producto-contenedor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+}
+@media (max-width: 768px) {
+    .detalle-producto-contenedor {
+        grid-template-columns: 1fr; /* Una sola columna en celulares */
+    }
+}
+
+/* --------------------------------------------------------------------
+   Galería de Imágenes del Producto
+   -------------------------------------------------------------------- */
+.galeria-producto {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.imagen-principal {
+    width: 100%;
+    max-height: 500px;
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+.imagen-principal img {
+    width: 100%;
+    height: 100%;
+    max-height: 450px;
+    object-fit: contain;
+}
+.miniaturas {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+.miniatura {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border: 2px solid transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: #fff;
+}
+.miniatura:hover, .miniatura.activa {
+    border-color: #e50914;
+    transform: scale(1.05);
+}
+
+/* --------------------------------------------------------------------
+   Información del Producto (título, categoría, precio)
+   -------------------------------------------------------------------- */
+.categoria-etiqueta {
+    color: var(--color-texto-atenuado);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+.titulo-producto {
+    font-size: 2.2rem;
+    color: var(--color-titulo);
+    margin: 0.5rem 0 1rem;
+}
+.precio-contenedor {
+    margin-bottom: 1.5rem;
+}
+.precio-actual {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #e50914;
+    display: block;
+}
+.precio-iva {
+    font-size: 0.9rem;
+    color: var(--color-texto-atenuado);
+}
+
+/* --------------------------------------------------------------------
+   Selector de Cantidad y Total Calculado
+   -------------------------------------------------------------------- */
+.selector-compra {
+    background-color: var(--color-fondo-sutil);
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin: 1.5rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.cantidad-contenedor input {
+    width: 60px;
+    padding: 0.5rem;
+    margin-left: 0.5rem;
+    border: 1px solid var(--color-borde-fuerte);
+    border-radius: 4px;
+    background-color: var(--color-campo-fondo);
+    color: var(--color-titulo);
+    font-size: 1rem;
+}
+.total-calculado {
+    font-size: 1.2rem;
+}
+.total-calculado strong {
+    color: #e50914;
+}
+
+/* --------------------------------------------------------------------
+   Botones de Acción (Añadir al carrito / Comprar / WhatsApp)
+   -------------------------------------------------------------------- */
+.acciones-compra {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+.btn-comprar {
+    width: 100%;
+    color: white;
+    border: none;
+    padding: 1rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+/* Variante de color para el botón principal de compra/pago */
+.btn-rojo {
+    background-color: #e50914;
+}
+.btn-rojo:hover {
+    background-color: #b80710;
+}
+/* Variante de color para el botón secundario de cotización por WhatsApp */
+.btn-verde {
+    background-color: rgba(37, 211, 102, 0.1);
+    color: var(--color-whatsapp-texto);
+    border: 2px solid #25D366;
+}
+.btn-verde:hover {
+    background-color: #25D366;
+    color: white;
+}
+/* Mensaje de confirmación tras cotizar por WhatsApp, oculto por defecto */
+.mensaje-oculto {
+    display: none;
+    text-align: center;
+    color: var(--color-whatsapp-texto);
+    font-weight: 600;
+}
+
+/* --------------------------------------------------------------------
+   Pestañas: Descripción Detallada / Especificaciones
+   -------------------------------------------------------------------- */
+.pestañas-contenedor {
+    margin-top: 1rem;
+}
+.pestañas-botones {
+    border-bottom: 1px solid var(--color-borde-fuerte);
+    margin-bottom: 1rem;
+    display: flex;
+    gap: 1rem;
+}
+.btn-pestaña {
+    background: none;
+    border: none;
+    color: var(--color-texto-atenuado);
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+}
+.btn-pestaña.activa {
+    color: #e50914;
+    border-bottom-color: #e50914;
+    font-weight: bold;
+}
+.contenido-pestaña {
+    display: none;
+    line-height: 1.6;
+}
+.contenido-pestaña.activa {
+    display: block;
+}
+.contenido-pestaña ul {
+    padding-left: 1.5rem;
+}
+.contenido-pestaña li {
+    margin-bottom: 0.5rem;
+}
+
+/* Enlace para volver al catálogo desde la galería */
+.btn-volver-catalogo {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--color-texto);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+.btn-volver-catalogo:hover {
+    color: #c82333; /* Rojo de marca al pasar el mouse */
+    transform: translateX(-3px); /* Pequeño desplazamiento hacia la izquierda */
+}
+
+/* --------------------------------------------------------------------
+   Adaptaciones para React (reemplazan estilos inline)
+   -------------------------------------------------------------------- */
+.btn-oscuro {
+    background-color: #2b2b2b;
+}
+.btn-oscuro:hover {
+    background-color: #444;
+}
+.mensaje-confirmacion {
+    color: var(--color-whatsapp-texto);
+    text-align: center;
+    margin: 0;
+}

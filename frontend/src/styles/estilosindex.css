@@ -1,0 +1,668 @@
+/* ==========================================================================
+   Variables y Configuración Global
+   Paleta de colores, tipografías y transición reutilizadas en todo el sitio.
+   ========================================================================== */
+:root {
+    color-scheme: dark;
+    --color-primario: #d32f2f;
+    --color-primario-hover: #b71c1c;
+    --color-oscuro: #121212;
+    --color-superficie: #1e1e1e;
+    --color-texto: #e0e0e0;
+    --color-texto-atenuado: #a0a0a0;
+    --color-borde: #333333;
+    --color-fondo: #0a0a0a;
+
+    /* Colores que antes estaban fijos en cada archivo CSS (modo oscuro = valores originales) */
+    --color-titulo: #ffffff;                          /* títulos y texto de campos */
+    --color-borde-fuerte: #444444;                    /* bordes de campos y pestañas */
+    --color-borde-contraste: rgba(255, 255, 255, 0.4); /* borde de botones sobre fondo neutro */
+    --color-campo-fondo: #222222;                     /* fondo de inputs */
+    --color-campo-fondo-alt: #1a1a1a;                 /* fondo de inputs de login y panel */
+    --color-fondo-sutil: rgba(255, 255, 255, 0.05);   /* tarjetas y cajas translúcidas */
+    --color-fondo-sutil-hover: rgba(255, 255, 255, 0.1);
+    --color-error-texto: #ff6b6b;
+    --color-exito-texto: #2ecc71;
+    --color-whatsapp-texto: #25d366;
+
+    --fuente-titulo: 'Montserrat', sans-serif;
+    --fuente-cuerpo: 'Open Sans', sans-serif;
+    --transicion: all 0.3s ease;
+}
+
+/* Modo claro: se activa con data-theme="light" en <html> y solo sobrescribe las variables */
+:root[data-theme="light"] {
+    color-scheme: light;
+    --color-oscuro: #f5f5f5;
+    --color-superficie: #ffffff;
+    --color-texto: #212121;
+    --color-texto-atenuado: #666666;
+    --color-borde: #e0e0e0;
+    --color-fondo: #fafafa;
+
+    --color-titulo: #111111;
+    --color-borde-fuerte: #bdbdbd;
+    --color-borde-contraste: rgba(0, 0, 0, 0.3);
+    --color-campo-fondo: #ffffff;
+    --color-campo-fondo-alt: #ffffff;
+    --color-fondo-sutil: rgba(0, 0, 0, 0.04);
+    --color-fondo-sutil-hover: rgba(0, 0, 0, 0.08);
+    --color-error-texto: #c0392b;
+    --color-exito-texto: #1e8449;
+    --color-whatsapp-texto: #0f7a3d;
+}
+
+/* Reset básico de márgenes/paddings y box-sizing consistente */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Evita que el encabezado fijo tape las secciones al navegar con anclas: */
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    scroll-padding-top: 6rem;
+}
+
+/* Tipografía y colores base de toda la página */
+body {
+    font-family: var(--fuente-cuerpo);
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------
+   Encabezado (Header) fijo en la parte superior
+   -------------------------------------------------------------------- */
+#encabezado {
+    position: sticky;
+    top: 0;
+    background-color: var(--color-superficie);
+    border-bottom: 1px solid var(--color-borde);
+    z-index: 900;
+}
+.encabezado-contenedor {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.8rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem 1.5rem;
+}
+
+/* Logo y nombre de marca en el header */
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-shrink: 0;
+}
+.logo-enlace {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+.logo-img {
+    height: 48px;
+    width: auto;
+    object-fit: contain;
+    border-radius: 50px;
+}
+.marca-texto {
+    display: flex;
+    flex-direction: column;
+}
+.marca-subtitulo {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--color-primario);
+    display: block;
+}
+.logo-texto {
+    font-family: var(--fuente-titulo);
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+.logo-texto a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Navegación principal: ocupa el centro y baja de línea si no cabe */
+#menu-principal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+}
+#menu-principal ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    list-style: none;
+    gap: 0.4rem 1.5rem;
+}
+#menu-principal a {
+    display: inline-block;
+    padding: 0.3rem 0;
+    color: var(--color-texto);
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    transition: var(--transicion);
+}
+#menu-principal a:hover, #menu-principal a.activo {
+    color: var(--color-primario);
+    border-bottom-color: var(--color-primario);
+}
+.menu-acciones {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+/* --------------------------------------------------------------------
+   Botones genéricos reutilizados en toda la interfaz
+   -------------------------------------------------------------------- */
+.btn-primario, .btn-secundario, .cta-principal, .cta-secundario {
+    display: inline-block;
+    padding: 0.5rem 1.2rem;
+    border-radius: 4px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transicion);
+    cursor: pointer;
+}
+.btn-primario, .cta-principal {
+    background-color: var(--color-primario);
+    color: #ffffff;
+    border: none;
+}
+.btn-primario:hover, .cta-principal:hover {
+    background-color: var(--color-primario-hover);
+}
+.btn-secundario, .cta-secundario {
+    border: 1px solid var(--color-borde);
+    color: var(--color-texto);
+}
+/* Botón para alternar entre tema claro/oscuro */
+#boton-tema {
+    background: none;
+    border: 1px solid var(--color-borde);
+    color: var(--color-texto);
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+    transition: var(--transicion);
+}
+#boton-tema:hover {
+    border-color: var(--color-primario);
+}
+
+/* --------------------------------------------------------------------
+   Secciones generales de contenido (usadas en varias páginas)
+   -------------------------------------------------------------------- */
+.seccion {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+}
+.etiqueta {
+    color: var(--color-primario);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+h2 {
+    font-family: var(--fuente-titulo);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+.seccion h2,
+.seccion-hero h2 {
+    border-bottom: none;
+    padding-bottom: 0;
+    color: inherit;
+}
+
+/* Layout de 2 columnas usado en "Quiénes somos" y "Taller" */
+.contenedor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+.imagen-presentacion img {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--color-borde);
+    object-fit: cover;
+}
+/* Métricas destacadas (años de trayectoria, productos, etc.) */
+.resumen-metricas {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-borde);
+}
+.metrica-numero {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--color-primario);
+    display: block;
+}
+.metrica-texto {
+    font-size: 0.85rem;
+    color: var(--color-texto-atenuado);
+}
+
+/* --------------------------------------------------------------------
+   Sección de Categorías (home)
+   -------------------------------------------------------------------- */
+.galeria-categorias {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+.tarjeta-categoria {
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    overflow: hidden;
+}
+.tarjeta-categoria img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+.categoria-info {
+    padding: 1.2rem;
+}
+.enlace-categoria {
+    color: var(--color-primario);
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    margin-top: 0.8rem;
+}
+
+/* --------------------------------------------------------------------
+   Sección Taller de Reparaciones (home)
+   -------------------------------------------------------------------- */
+.caja-aviso {
+    background-color: var(--color-superficie);
+    border-left: 4px solid var(--color-primario);
+    border-radius: 6px;
+    padding: 1rem;
+    margin: 1.2rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+.aviso-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    font-size: 0.9rem;
+}
+.aviso-item em {
+    display: block;
+    color: var(--color-texto-atenuado);
+    font-size: 0.82rem;
+    margin-top: 0.2rem;
+}
+.grid-proceso {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+.tarjeta-proceso {
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    padding: 1rem;
+    border-radius: 6px;
+}
+.tarjeta-proceso h4 {
+    font-size: 0.95rem;
+    margin: 0.3rem 0;
+    color: var(--color-texto);
+}
+.tarjeta-proceso p {
+    font-size: 0.85rem;
+    color: var(--color-texto-atenuado);
+}
+.taller-acciones {
+    margin-top: 1.5rem;
+}
+/* Botón de contacto directo por WhatsApp */
+.btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: #25d366;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 0.8rem 1.4rem;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: var(--transicion);
+}
+.btn-whatsapp:hover {
+    background-color: #1ebd56;
+}
+.lista-servicios {
+    list-style: none;
+    margin-top: 1rem;
+}
+.lista-servicios li {
+    margin-bottom: 0.6rem;
+    color: var(--color-texto);
+}
+
+/* --------------------------------------------------------------------
+   Video de la tienda y utilidades del footer
+   -------------------------------------------------------------------- */
+.contenedor-video {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    border: 1px solid var(--color-borde);
+}
+.contenedor-video video { width: 100%; display: block; }
+
+/* Pie de página con columnas de navegación y contacto */
+#pie {
+    background-color: var(--color-superficie);
+    border-top: 1px solid var(--color-borde);
+    padding: 3rem 1.5rem 1rem;
+    margin-top: 3rem;
+}
+.pie-contenedor {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+.pie-marca {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+}
+.pie-logo-img {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+}
+.pie-columna ul { list-style: none; }
+.pie-columna a { color: var(--color-texto-atenuado); text-decoration: none; }
+.pie-creditos {
+    text-align: center;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-borde);
+    color: var(--color-texto-atenuado);
+}
+
+/* Colapso a una columna y ocultamiento del menú en pantallas pequeñas */
+@media (max-width: 768px) {
+    .contenedor-grid { grid-template-columns: 1fr; }
+}
+/* --------------------------------------------------------------------
+   Hero principal de la home
+   -------------------------------------------------------------------- */
+.seccion-hero {
+    background-color: #1a1a1a;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)), url('/img/tienda.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 8rem 2rem;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #ffffff;
+}
+.hero-contenido {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+.etiqueta-destacada {
+    background-color: var(--color-primario);
+    color: #ffffff;
+    padding: 0.4rem 1.2rem;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    display: inline-block;
+}
+.seccion-hero h2 {
+    font-size: 3rem;
+    line-height: 1.2;
+    margin: 0;
+}
+.seccion-hero p {
+    font-size: 1.15rem;
+    color: #e0e0e0;
+    margin: 0;
+    max-width: 700px;
+}
+.hero-botones {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 0.5rem;
+    flex-wrap: wrap;
+}
+/* El hero siempre tiene fondo oscuro con imagen, así que su botón secundario va en blanco en ambos temas */
+.seccion-hero .cta-secundario {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Botón hamburguesa del menú móvil (oculto en escritorio) */
+#boton-menu {
+    display: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+/* --------------------------------------------------------------------
+   Estado de sesión en el header (visitante vs. usuario logueado)
+   -------------------------------------------------------------------- */
+.menu-auth-nav {
+    margin-left: 0;
+}
+.nav-estado-sesion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem;
+}
+.btn-nav-login, .btn-nav-registro {
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    white-space: nowrap;
+    transition: var(--transicion);
+}
+.btn-nav-login {
+    color: var(--color-texto);
+}
+.btn-nav-login:hover {
+    color: var(--color-primario);
+}
+.btn-nav-registro {
+    background-color: var(--color-primario);
+    color: #ffffff;
+}
+.btn-nav-registro:hover {
+    background-color: var(--color-primario-hover);
+}
+#nav-nombre-usuario {
+    color: var(--color-exito-texto);
+    font-size: 0.95rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.btn-nav-logout {
+    background: transparent;
+    font-family: inherit;
+    cursor: pointer;
+    color: var(--color-texto-atenuado);
+    font-size: 0.85rem;
+    border: 1px solid var(--color-borde);
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    white-space: nowrap;
+    transition: var(--transicion);
+}
+.btn-nav-logout:hover {
+    border-color: var(--color-primario);
+    color: var(--color-primario);
+}
+
+/* Pantallas medianas: el menú pasa a una segunda fila completa */
+@media (max-width: 992px) {
+    #menu-principal {
+        order: 3;
+        flex-basis: 100%;
+        padding-top: 0.6rem;
+        border-top: 1px solid var(--color-borde);
+    }
+    .menu-acciones {
+        margin-left: auto;
+    }
+}
+
+/* Móvil: marca arriba, sesión centrada y menú debajo */
+@media (max-width: 576px) {
+    .encabezado-contenedor {
+        padding: 0.8rem 1rem;
+        justify-content: center;
+    }
+    .marca {
+        width: 100%;
+        justify-content: center;
+    }
+    .marca-subtitulo {
+        font-size: 0.65rem;
+        letter-spacing: 1px;
+    }
+    .logo-texto {
+        font-size: 1.3rem;
+    }
+    .menu-acciones {
+        margin-left: 0;
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .nav-estado-sesion {
+        justify-content: center;
+    }
+}
+/* --------------------------------------------------------------------
+   Textos y títulos de las secciones del inicio
+   -------------------------------------------------------------------- */
+.texto-presentacion p {
+    color: var(--color-texto);
+    margin-bottom: 1rem;
+}
+.texto-presentacion h2 {
+    margin-bottom: 1.2rem;
+}
+.subtitulo-seccion {
+    color: var(--color-texto-atenuado);
+    max-width: 650px;
+    margin-bottom: 2rem;
+}
+.icono-proceso {
+    display: block;
+    font-size: 1.6rem;
+    margin-bottom: 0.3rem;
+}
+.icono-ws {
+    font-size: 1.2rem;
+    line-height: 1;
+}
+/* --------------------------------------------------------------------
+   Botón de favoritos (corazón)
+   -------------------------------------------------------------------- */
+.btn-favorito {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    width: 2.4rem;
+    height: 2.4rem;
+    font-family: inherit;
+    font-size: 1.2rem;
+    line-height: 1;
+    color: #ffffff;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: var(--transicion);
+}
+.btn-favorito:hover {
+    color: var(--color-primario);
+    border-color: var(--color-primario);
+}
+.btn-favorito.favorito-activo {
+    color: var(--color-primario);
+    background: rgba(0, 0, 0, 0.75);
+    border-color: var(--color-primario);
+}
+
+/* Sobre la imagen de la tarjeta del catálogo (esquina superior derecha) */
+.producto-imagen-contenedor .btn-favorito {
+    position: absolute;
+    top: 0.8rem;
+    right: 0.8rem;
+    z-index: 10;
+}
+
+/* En el detalle del producto: botón con texto */
+.btn-favorito.con-texto {
+    width: auto;
+    height: auto;
+    padding: 0.6rem 1rem;
+    margin: 0 0 1.2rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    background: transparent;
+    border-radius: 4px;
+    color: var(--color-titulo);
+    border-color: var(--color-borde-contraste);
+}
+.btn-favorito.con-texto:hover,
+.btn-favorito.con-texto.favorito-activo {
+    color: var(--color-primario);
+    border-color: var(--color-primario);
+}

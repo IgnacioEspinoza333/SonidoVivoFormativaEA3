@@ -1,0 +1,306 @@
+/* ==========================================================================
+   CATÁLOGO DE PRODUCTOS (productos.html)
+   Se usa JUNTO a estilosindex.css (enlazado antes que este en el HTML)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------
+   Cabecera del Catálogo (Hero con imagen de fondo)
+   -------------------------------------------------------------------- */
+.catalogo-hero {
+    /* La cabecera siempre es oscura (imagen con overlay): aquí se fijan los valores del tema oscuro */
+    color-scheme: dark;
+    --color-texto: #e0e0e0;
+    --color-texto-atenuado: #a0a0a0;
+    --color-borde: #333333;
+    position: relative;
+    background: linear-gradient(rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.82)),
+                url('../img/musica.jfif') center/cover no-repeat;
+    border-bottom: 1px solid #333333;
+    padding: 5rem 1.5rem 3.5rem;
+    text-align: center;
+}
+.contenedor-catalogo-hero {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.catalogo-hero .etiqueta {
+    display: block;
+    margin-bottom: 0.8rem;
+}
+.catalogo-hero h1 {
+    font-family: var(--fuente-titulo, 'Montserrat', sans-serif);
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #ffffff;
+}
+.descripcion-hero {
+    color: var(--color-texto-atenuado, #aaaaaa);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+    max-width: 700px;
+}
+
+/* --------------------------------------------------------------------
+   Barra de Herramientas: Filtros por categoría + Buscador
+   -------------------------------------------------------------------- */
+.barra-herramientas-integrada {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+}
+.barra-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+}
+.filtro-boton {
+    background-color: transparent;
+    border: 1px solid var(--color-borde, #444);
+    color: var(--color-texto, #ddd);
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-family: var(--fuente-cuerpo, 'Open Sans', sans-serif);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.filtro-boton:hover {
+    border-color: var(--color-primario, #e50914);
+    color: var(--color-primario, #e50914);
+    background-color: rgba(229, 9, 20, 0.05);
+}
+/* Categoría actualmente seleccionada, controlada vía JS */
+.filtro-boton.activo {
+    background-color: var(--color-primario, #e50914);
+    border-color: var(--color-primario, #e50914);
+    color: #ffffff;
+}
+
+/* Campo de búsqueda por nombre de producto */
+.buscador-productos {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+}
+.buscador-productos input {
+    width: 100%;
+    padding: 0.8rem 1rem 0.8rem 2.8rem;
+    border-radius: 50px;
+    border: 1px solid var(--color-borde, #444);
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--color-texto, #ffffff);
+    font-family: var(--fuente-cuerpo, 'Open Sans', sans-serif);
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+.buscador-productos input:focus {
+    outline: none;
+    border-color: var(--color-primario, #e50914);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+.buscador-productos .icono-buscar {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.1rem;
+    opacity: 0.6;
+    color: var(--color-texto-atenuado, #aaaaaa);
+    pointer-events: none;
+}
+/* Contador de resultados, actualizado dinámicamente por JS */
+.contador-resultados {
+    margin-top: 2rem;
+    color: var(--color-texto-atenuado, #888);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* --------------------------------------------------------------------
+   Grid de Tarjetas de Producto
+   -------------------------------------------------------------------- */
+.grid-productos {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2rem;
+}
+.tarjeta-producto {
+    background-color: var(--color-superficie, #1a1a1a);
+    border: 1px solid var(--color-borde, #333);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transicion, all 0.3s ease);
+}
+.tarjeta-producto:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-primario, #e50914);
+}
+.producto-imagen-contenedor {
+    position: relative;
+    height: 220px;
+    background-color: #ffffff;
+    overflow: hidden;
+}
+.producto-imagen-contenedor img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+.tarjeta-producto:hover .producto-imagen-contenedor img {
+    transform: scale(1.08);
+}
+/* Etiqueta de categoría sobre la imagen del producto */
+.producto-categoria {
+    position: absolute;
+    top: 0.8rem;
+    left: 0.8rem;
+    background-color: var(--color-primario, #e50914);
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 0.3rem 0.7rem;
+    border-radius: 20px;
+    z-index: 10;
+}
+.producto-info {
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+.producto-info h3 {
+    font-family: var(--fuente-titulo, 'Montserrat', sans-serif);
+    font-size: 1.05rem;
+    margin-bottom: 0.4rem;
+    color: var(--color-texto, #ffffff);
+}
+.producto-descripcion {
+    color: var(--color-texto-atenuado, #aaaaaa);
+    font-size: 0.88rem;
+    margin-bottom: 1rem;
+    flex-grow: 1;
+}
+.producto-precio {
+    font-family: var(--fuente-titulo, 'Montserrat', sans-serif);
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--color-primario, #e50914);
+    margin-bottom: 1rem;
+}
+.producto-precio small {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 400;
+    color: var(--color-texto-atenuado, #aaaaaa);
+    font-family: var(--fuente-cuerpo, 'Open Sans', sans-serif);
+}
+.producto-acciones {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+.producto-acciones .btn-primario {
+    flex: 1;
+    text-align: center;
+    padding: 0.6rem 1rem;
+    font-size: 0.85rem;
+    background-color: var(--color-primario, #e50914);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: var(--transicion, all 0.3s ease);
+}
+.producto-acciones .btn-whatsapp-mini {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 6px;
+    background-color: #25d366;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: var(--transicion, all 0.3s ease);
+}
+.producto-acciones .btn-whatsapp-mini:hover {
+    background-color: #1ebd56;
+}
+
+/* Mensaje mostrado cuando el filtro/búsqueda no arroja resultados */
+.sin-resultados {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--color-texto-atenuado, #aaaaaa);
+}
+.sin-resultados span {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 0.8rem;
+}
+
+/* --------------------------------------------------------------------
+   Logo y marca en la cabecera de esta página (variante con enlace-logo)
+   -------------------------------------------------------------------- */
+.enlace-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: inherit;
+}
+.logo-imagen {
+    height: 48px;
+    width: auto;
+    object-fit: contain;
+    border-radius: 50px;
+    display: block;
+}
+.marca-texto {
+    display: flex;
+    flex-direction: column;
+}
+.marca-texto .logo-texto {
+    margin: 0;
+    line-height: 1.1;
+}
+
+/* --------------------------------------------------------------------
+   Responsivo
+   -------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .barra-filtros {
+        flex-direction: row;
+        justify-content: center;
+    }
+    .buscador-productos {
+        max-width: 100%;
+    }
+    .grid-productos {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .logo-imagen {
+        height: 42px;
+    }
+}

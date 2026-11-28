@@ -33,10 +33,12 @@ Cómo probar con autenticación:
 4. Ya puedes ejecutar los demás endpoints.
 
 ## Usuarios de prueba
-| Usuario | Contraseña | Rol |
-|---|---|---|
-| `admin` | `admin1234` | ADMIN |
-| `user` | `user1234` | USER |
+El login pide **usuario, correo y contraseña**.
+
+| Usuario | Correo | Contraseña | Rol |
+|---|---|---|---|
+| `admin` | `admin@duocuc.cl` | `admin123` | ADMIN |
+| `cliente` | `cliente@gmail.com` | `cliente123` | USER |
 
 Las contraseñas se guardan encriptadas con BCrypt.
 
@@ -45,9 +47,13 @@ El login (`POST /api/auth/login`) devuelve un token JWT que incluye el rol del u
 
 | Operación | Sin token | USER | ADMIN |
 |---|---|---|---|
-| Login y Swagger | Permitido | Permitido | Permitido |
-| `GET /api/**` (consultar) | 401 | Permitido | Permitido |
-| `POST`, `PUT`, `DELETE` en `/api/**` | 401 | 403 | Permitido |
+| Login, registro y Swagger | Permitido | Permitido | Permitido |
+| `GET /api/productos/**` (catálogo) | Permitido | Permitido | Permitido |
+| `GET /api/clientes/**` y `GET /api/ventas/**` | 401 | 403 | Permitido |
+| `POST /api/ventas/comprar` (compra) | Permitido | Permitido | Permitido |
+| Otros `POST`, `PUT`, `DELETE` en `/api/**` | 401 | 403 | Permitido |
+
+La compra es pública: se puede pagar sin iniciar sesión. El comprador viaja en el cuerpo de la petición y queda guardado en la tabla `cliente` (si su RUT ya existía, se reutiliza ese cliente sin modificarlo).
 
 ## Endpoints
 | Recurso | Ruta base |

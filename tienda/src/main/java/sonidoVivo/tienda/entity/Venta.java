@@ -23,7 +23,7 @@ public class Venta {
     private Long id;
 
     // Sin relaciones: solo guardamos los IDs como números simples
-    // clienteId es el ID del usuario que realizó la compra
+    // clienteId es el ID del cliente (tabla "cliente") que realizó la compra
     @NotNull(message = "El clienteId es obligatorio")
     @Column(nullable = false)
     private Long clienteId;

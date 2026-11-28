@@ -1,0 +1,151 @@
+/* ==========================================================================
+   PANEL DE CONTROL (solo usuarios autenticados)
+   ========================================================================== */
+#contenido-panel {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+    color: var(--color-texto);
+}
+
+.panel-subtitulo {
+    color: var(--color-texto-atenuado);
+    margin-bottom: 2rem;
+}
+
+/* Formulario a la izquierda (ancho acotado), tabla a la derecha con el resto del espacio.
+   En pantallas angostas se apilan */
+.panel-layout {
+    display: grid;
+    grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+}
+@media (max-width: 960px) {
+    .panel-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.panel-tarjeta {
+    background: var(--color-fondo-sutil);
+    padding: 1.5rem;
+    border-radius: 8px;
+    min-width: 0; /* permite que la tabla haga scroll dentro de la tarjeta */
+}
+.panel-tarjeta h3 {
+    color: var(--color-titulo);
+    margin-bottom: 1.2rem;
+}
+.panel-contador {
+    color: var(--color-texto-atenuado);
+    font-weight: normal;
+    font-size: 0.9em;
+}
+
+/* --------------------------------------------------------------------
+   Campos del formulario del panel
+   -------------------------------------------------------------------- */
+/* Las columnas de una fila pueden encogerse: evita que un campo se salga de la tarjeta */
+.fila-dos-columnas > .grupo-form {
+    min-width: 0;
+}
+
+/* Inputs numéricos y área de texto con el mismo aspecto que los demás campos */
+.grupo-form input[type="number"],
+.grupo-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.8rem;
+    border: 1px solid var(--color-borde-fuerte);
+    border-radius: 4px;
+    background-color: var(--color-campo-fondo);
+    color: var(--color-titulo);
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    resize: vertical;
+}
+.grupo-form input[type="number"]:focus,
+.grupo-form textarea:focus {
+    outline: none;
+    border-color: #e50914;
+}
+.grupo-form textarea.invalido {
+    border: 2px solid #e74c3c;
+    background-color: rgba(231, 76, 60, 0.1);
+}
+.grupo-form textarea.valido {
+    border: 2px solid #2ecc71;
+    background-color: rgba(46, 204, 113, 0.1);
+}
+
+/* Desplegable (Categoría) con el mismo aspecto que el resto de campos */
+.grupo-form select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.8rem;
+    border: 1px solid var(--color-borde-fuerte);
+    border-radius: 4px;
+    background-color: var(--color-campo-fondo);
+    color: var(--color-titulo);
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+.grupo-form select:focus {
+    outline: none;
+    border-color: #e50914;
+}
+.grupo-form select option {
+    background-color: var(--color-campo-fondo-alt);
+    color: var(--color-titulo);
+}
+
+/* Aviso de imagen genérica */
+.nota-imagen {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.85rem;
+    color: var(--color-texto-atenuado);
+    margin-bottom: 1rem;
+}
+.nota-imagen img {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------
+   Tabla de productos del panel (más compacta que la del carrito)
+   -------------------------------------------------------------------- */
+.panel-tarjeta .tabla-carrito {
+    margin-bottom: 0;
+}
+.panel-tarjeta .tabla-carrito th,
+.panel-tarjeta .tabla-carrito td {
+    padding: 0.8rem 0.6rem;
+}
+.panel-tarjeta .tabla-carrito img {
+    width: 48px;
+    height: 48px;
+}
+
+/* Botones de cada fila: apilados y del mismo ancho, siempre visibles */
+.acciones-fila {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.4rem;
+    min-width: 84px;
+}
+.acciones-fila > * {
+    text-align: center;
+    white-space: nowrap;
+}
+.btn-tabla {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.9rem;
+}

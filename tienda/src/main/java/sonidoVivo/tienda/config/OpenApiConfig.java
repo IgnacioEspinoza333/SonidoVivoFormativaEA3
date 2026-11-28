@@ -26,9 +26,11 @@ public class OpenApiConfig {
                         .title("API Tienda Sonido Vivo")
                         .version("1.0")
                         .description("Documentación interactiva de clientes, productos, ventas y autenticación JWT. "
-                                + "Para probar: 1) ejecuta POST /api/auth/login (admin / admin1234 o user / user1234), "
+                                + "Para probar: 1) ejecuta POST /api/auth/login con usuario, correo y contraseña "
+                                + "(admin / admin@duocuc.cl / admin123 o cliente / cliente@gmail.com / cliente123), "
                                 + "2) copia el token, 3) presiona el botón Authorize y pega solo el token. "
-                                + "Rol USER: solo consulta (GET). Rol ADMIN: consulta, crea, edita y elimina."))
+                                + "Consultar productos y comprar (POST /api/ventas/comprar) es público: no necesita token. "
+                                + "Rol ADMIN: consulta clientes y ventas, y crea, edita y elimina."))
                 .addSecurityItem(new SecurityRequirement().addList(securitySchemeName))
                 .components(new Components()
                         .addSecuritySchemes(securitySchemeName,
@@ -49,9 +51,11 @@ public class OpenApiConfig {
                 operation.setResponses(respuestas);
             }
 
-            // El login es público: solo documentamos su error de credenciales
+            // Login y registro son públicos: solo documentamos sus errores
             if (handlerMethod.getBeanType().getSimpleName().equals("AuthController")) {
-                respuestas.addApiResponse("401", new ApiResponse().description("Credenciales inválidas"));
+                respuestas.addApiResponse("400", new ApiResponse().description("Datos inválidos (solo en el registro)"));
+                respuestas.addApiResponse("401", new ApiResponse().description("Credenciales inválidas (solo en el login)"));
+                respuestas.addApiResponse("409", new ApiResponse().description("Usuario, correo o RUT ya registrado (solo en el registro)"));
                 return operation;
             }
 
@@ -62,10 +66,13 @@ public class OpenApiConfig {
             boolean tieneIdEnRuta = operation.getParameters() != null
                     && operation.getParameters().stream().anyMatch(p -> "path".equals(p.getIn()));
             boolean esCliente = handlerMethod.getBeanType().getSimpleName().equals("ClienteController");
+            boolean esProducto = handlerMethod.getBeanType().getSimpleName().equals("ProductoController");
 
-            respuestas.addApiResponse("401", new ApiResponse().description("No autenticado: falta el token o es inválido"));
+            // Consultar productos y comprar son públicos: no necesitan token
+            boolean esPublico = (esGet && esProducto) || esCompra;
 
-            if (!esGet && !esCompra) {
+            if (!esPublico) {
+                respuestas.addApiResponse("401", new ApiResponse().description("No autenticado: falta el token o es inválido"));
                 respuestas.addApiResponse("403", new ApiResponse().description("Acceso denegado: solo el rol ADMIN puede hacerlo"));
             }
             if (esPost || esPut) {
@@ -79,7 +86,12 @@ public class OpenApiConfig {
             }
 
             // Indica en la descripción qué rol necesita el endpoint
-            String permiso = (esGet || esCompra) ? "Permiso: rol USER o ADMIN." : "Permiso: solo rol ADMIN.";
+            String permiso;
+            if (esPublico) {
+                permiso = "Permiso: público (no necesita token).";
+            } else {
+                permiso = "Permiso: solo rol ADMIN.";
+            }
             String descripcion = operation.getDescription();
             operation.setDescription((descripcion == null ? "" : descripcion + " ") + "**" + permiso + "**");
 

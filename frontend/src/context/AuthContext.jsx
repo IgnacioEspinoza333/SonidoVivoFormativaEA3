@@ -1,4 +1,4 @@
-import { createContext, useState, useContext, useCallback } from 'react';
+import { createContext, useState, useEffect, useContext, useCallback } from 'react';
 import {
   obtenerSesion,
   guardarSesion,
@@ -7,6 +7,7 @@ import {
   verificarCredenciales,
   registrarUsuario,
 } from '../services/authService';
+import { EVENTO_SESION_EXPIRADA } from '../services/api';
 
 export const AuthContext = createContext();
 
@@ -27,6 +28,13 @@ export function AuthProvider({ children }) {
   const cerrarSesion = useCallback(() => {
     borrarSesion();
     setUsuario(null);
+  }, []);
+
+  // Si el servidor rechaza el token (venció o es inválido), la sesión se cierra sola
+  useEffect(() => {
+    const alExpirar = () => setUsuario(null);
+    window.addEventListener(EVENTO_SESION_EXPIRADA, alExpirar);
+    return () => window.removeEventListener(EVENTO_SESION_EXPIRADA, alExpirar);
   }, []);
 
   const value = {

@@ -1,7 +1,11 @@
 import axios from 'axios';
 
-// Clave con la que se guarda el token JWT en el navegador
+// Claves con las que se guardan el token JWT y los datos de la sesión en el navegador
 export const CLAVE_TOKEN = 'tokenSonidoVivo';
+export const CLAVE_SESION = 'usuarioActivo';
+
+// Evento que se avisa a la app cuando el servidor rechaza el token (por ejemplo, venció)
+export const EVENTO_SESION_EXPIRADA = 'sonidovivo:sesion-expirada';
 
 // Cliente Axios central: todas las peticiones al backend pasan por aquí
 // La URL viene del archivo .env (VITE_API_URL); si no existe, usa la de desarrollo
@@ -18,6 +22,24 @@ api.interceptors.request.use((config) => {
     }
     return config;
 });
+
+// Si el servidor responde 401 a una petición que llevaba token, la sesión ya no sirve:
+// se borra y se avisa a la app (AuthContext) para que cierre la sesión.
+// Las rutas /auth/ se ignoran: ahí un 401 solo significa "credenciales incorrectas".
+api.interceptors.response.use(
+    (respuesta) => respuesta,
+    (error) => {
+        const { response, config } = error;
+        const llevabaToken = Boolean(config?.headers?.Authorization);
+        const esRutaDeAuth = config?.url?.startsWith('/auth/');
+        if (response?.status === 401 && llevabaToken && !esRutaDeAuth) {
+            localStorage.removeItem(CLAVE_TOKEN);
+            localStorage.removeItem(CLAVE_SESION);
+            window.dispatchEvent(new Event(EVENTO_SESION_EXPIRADA));
+        }
+        return Promise.reject(error);
+    }
+);
 
 // Convierte un error de Axios en un mensaje en español para mostrar al usuario
 export const mensajeDeError = (error) => {
