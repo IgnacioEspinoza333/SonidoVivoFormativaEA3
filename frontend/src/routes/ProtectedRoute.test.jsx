@@ -34,8 +34,9 @@ describe('ProtectedRoute', () => {
     expect(screen.queryByText('Contenido privado')).not.toBeInTheDocument();
   });
 
-  it('PU-21: con sesión guardada en localStorage muestra el contenido privado', () => {
-    // Arrange
+  it('PU-21: con usuario y token guardados en localStorage muestra el contenido privado', () => {
+    // Arrange (la sesión solo existe si hay token además del usuario)
+    localStorage.setItem('tokenSonidoVivo', 'token-de-prueba');
     localStorage.setItem('usuarioActivo', JSON.stringify({ usuario: 'admin', rol: 'admin' }));
 
     // Act
@@ -44,5 +45,16 @@ describe('ProtectedRoute', () => {
     // Assert
     expect(screen.getByText('Contenido privado')).toBeInTheDocument();
     expect(screen.queryByText('Pantalla de login')).not.toBeInTheDocument();
+  });
+
+  it('PU-21b: con usuario pero sin token no hay sesión y redirige al login', () => {
+    // Arrange
+    localStorage.setItem('usuarioActivo', JSON.stringify({ usuario: 'admin', rol: 'admin' }));
+
+    // Act
+    renderRutaProtegida();
+
+    // Assert
+    expect(screen.getByText('Pantalla de login')).toBeInTheDocument();
   });
 });

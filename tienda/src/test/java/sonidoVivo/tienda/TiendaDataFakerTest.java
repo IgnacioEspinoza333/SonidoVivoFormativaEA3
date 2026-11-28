@@ -85,7 +85,7 @@ class TiendaDataFakerTest {
         venta.setProductoId(producto.getId());
         venta.setCantidad(cantidad);
         venta.setTotal(totalCalculado);
-        venta.setFormaPago("tarjeta");
+        venta.setFormaPago("credito");
         venta.setTipoEntrega("despacho");
         venta.setFecha(LocalDateTime.now());
 
@@ -94,7 +94,7 @@ class TiendaDataFakerTest {
         assertNotNull(venta.getClienteId());
         assertNotNull(venta.getProductoId());
         assertEquals(totalCalculado, venta.getTotal(), "El total de la venta debe coincidir con precio x cantidad");
-        assertEquals("tarjeta", venta.getFormaPago());
+        assertEquals("credito", venta.getFormaPago());
     }
 
     @Test

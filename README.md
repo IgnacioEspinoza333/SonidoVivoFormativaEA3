@@ -93,37 +93,55 @@ tienda/src/main/java/sonidoVivo/tienda/
 ├── security/     JWT (generación, validación y filtro)
 └── service/      Lógica de negocio (@Service)
 ```
+## Configuración (variables de entorno)
+Todas son opcionales: sin ellas el proyecto funciona en local con XAMPP.
 
-## Frontend (React)
+| Variable | Dónde | Para qué | Por defecto |
+|---|---|---|---|
+| `DB_USER` | Backend | Usuario de MySQL | `root` |
+| `DB_PASSWORD` | Backend | Contraseña de MySQL | vacía |
+| `JWT_SECRET` | Backend | Clave para firmar los tokens (mínimo 32 caracteres) | Clave de desarrollo |
+| `VITE_API_URL` | Frontend | URL de la API | `http://localhost:8081/api` |
+
+En un entorno real hay que definir `JWT_SECRET`. Para el frontend, copia `frontend/.env.example` como `frontend/.env`.
+
+## Frontend (React + Vite)
 Aplicación web en `frontend/` que consume la API con **Axios**.
 
 Cómo ejecutarlo (con el backend ya corriendo):
 ```
 cd frontend
 npm install
-npm start
+npm run dev
 ```
-Se abre en `http://localhost:3000`.
+Se abre en `http://localhost:5173`.
 
 Pantallas:
 | Ruta | Pantalla | Quién puede entrar |
 |---|---|---|
+| `/` | Inicio | Todos |
+| `/productos` | Catálogo con filtros y búsqueda | Todos |
+| `/producto/:id` | Detalle del producto | Todos |
+| `/carrito` | Carrito y pago (compra sin necesidad de cuenta) | Todos |
 | `/login` | Inicio de sesión | Todos |
-| `/` | Lista de productos (con eliminar para ADMIN) | USER y ADMIN |
-| `/add` | Agregar producto | Solo ADMIN |
-| `/edit/:id` | Editar producto | Solo ADMIN |
+| `/registro` | Registro de usuario | Todos |
+| `/perfil` | Perfil del usuario | Con sesión iniciada |
+| `/panel` | Administración de productos (crear, editar, eliminar) | Solo ADMIN |
 
 Cómo está organizado (`frontend/src/`):
 ```
-services/
-├── api.js              Cliente Axios: URL base, token automático y manejo del 401
-├── AuthService.js      Login, cierre de sesión y datos de la sesión
-└── ProductoService.js  Operaciones CRUD de productos
-components/
-├── Login.js            Pantalla de inicio de sesión
-├── RutaProtegida.js    Protege rutas por sesión y por rol
-├── ProductoList.js     Lista de productos
-└── ProductoForm.js     Formulario para crear y editar
+components/   Atomic design: atoms, molecules y organisms
+pages/        Una página por ruta
+context/      Estado global: Auth, Products, Cart, Favorites y Theme
+services/     api.js (Axios), authService.js, productService.js, ventaService.js
+routes/       ProtectedRoute: protege rutas por sesión y por rol
+hooks/        useForm (validación de formularios)
+utils/        Validadores y funciones auxiliares
+data/         Textos y opciones fijas (y catálogo de prueba para los tests)
 ```
 
-El token JWT y el rol se guardan en `localStorage`. El rol solo se usa para mostrar u ocultar botones: los permisos reales los valida el backend.
+El catálogo, el login, el registro y las compras usan la API. El token JWT y los datos de la sesión se guardan en `localStorage` y se envían en cada petición (`Authorization: Bearer <token>`). El rol solo se usa para mostrar u ocultar opciones: los permisos reales los valida el backend.
+
+## Pruebas
+- **Frontend:** `cd frontend` y `npm test -- --run`.
+- **Backend:** `cd tienda` y `./mvnw test` (en Windows `.\mvnw.cmd test`). `VentaServiceTest` y `JwtUtilTest` no necesitan MySQL; `TiendaApplicationTests` sí.
