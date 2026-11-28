@@ -72,6 +72,15 @@ export const borrarSesion = () => {
   localStorage.removeItem(CLAVE_TOKEN);
 };
 
+// Renovación del token: pide uno nuevo al backend (POST /auth/refresh).
+// El interceptor de Axios envía el token vigente en el encabezado Authorization.
+// Si el servidor lo acepta, reemplaza el token guardado y lo devuelve.
+export async function renovarToken() {
+  const { data } = await api.post('/auth/refresh');
+  guardarToken(data.token);
+  return data.token;
+}
+
 // "Recordarme": solo recuerda el nombre de usuario para precargarlo en el login
 export const obtenerUsuarioRecordado = () => localStorage.getItem(CLAVE_RECORDADO) || '';
 export const guardarUsuarioRecordado = (usuario, recordar) => {

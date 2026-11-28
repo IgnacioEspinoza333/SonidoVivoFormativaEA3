@@ -6,6 +6,7 @@ import {
   borrarSesion,
   verificarCredenciales,
   registrarUsuario,
+  renovarToken,
 } from '../services/authService';
 import { EVENTO_SESION_EXPIRADA } from '../services/api';
 
@@ -36,6 +37,21 @@ export function AuthProvider({ children }) {
     window.addEventListener(EVENTO_SESION_EXPIRADA, alExpirar);
     return () => window.removeEventListener(EVENTO_SESION_EXPIRADA, alExpirar);
   }, []);
+
+  // Renueva el token al abrir la app y cada 30 minutos mientras haya sesión.
+  // Si el servidor responde 401 (token vencido o inválido), se cierra la sesión.
+  // Si solo falla la conexión, la sesión se mantiene y se reintenta en el próximo ciclo.
+  useEffect(() => {
+    if (!usuario) return undefined;
+    const renovar = () => {
+      renovarToken().catch((error) => {
+        if (error.response?.status === 401) cerrarSesion();
+      });
+    };
+    renovar();
+    const intervalo = setInterval(renovar, 30 * 60 * 1000);
+    return () => clearInterval(intervalo);
+  }, [usuario, cerrarSesion]);
 
   const value = {
     usuario,
