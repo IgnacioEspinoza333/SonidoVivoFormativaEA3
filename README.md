@@ -10,7 +10,7 @@ Proyecto académico de **Desarrollo Fullstack II (DSY1104)**. API REST de una ti
 | Repositorio del backend (este) | `PEGAR_AQUI_LINK_GITHUB_BACKEND` |
 | Tablero de planificación (Trello) | `PEGAR_AQUI_LINK_TRELLO` |
 
-**Integrantes:** `NOMBRE 1`, `NOMBRE 2`, `NOMBRE 3`
+**Integrantes:** `Axel juris`, `Ignacio Espinoza`
 
 ## Tecnologías
 
