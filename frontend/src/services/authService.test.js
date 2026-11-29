@@ -4,7 +4,9 @@ import {
   guardarToken,
   guardarSesion,
   obtenerSesion,
+  obtenerToken,
   borrarSesion,
+  renovarToken,
 } from './authService';
 import api from './api';
 
@@ -87,5 +89,23 @@ describe('authService', () => {
     // Act + Assert (al cerrar sesión se borra todo)
     borrarSesion();
     expect(obtenerSesion()).toBeNull();
+  });
+
+  it('PU-13: renovar el token guarda el token nuevo, y si el servidor lo rechaza lanza el error', async () => {
+    // Arrange
+    guardarToken('token-viejo');
+    api.post.mockResolvedValueOnce({ data: { token: 'token-nuevo' } });
+    api.post.mockRejectedValueOnce({ response: { status: 401 } });
+
+    // Act
+    const nuevo = await renovarToken();
+
+    // Assert (se llamó al endpoint y se reemplazó el token guardado)
+    expect(api.post).toHaveBeenCalledWith('/auth/refresh');
+    expect(nuevo).toBe('token-nuevo');
+    expect(obtenerToken()).toBe('token-nuevo');
+
+    // Act + Assert (token inválido: el error sube para que AuthContext cierre la sesión)
+    await expect(renovarToken()).rejects.toMatchObject({ response: { status: 401 } });
   });
 });

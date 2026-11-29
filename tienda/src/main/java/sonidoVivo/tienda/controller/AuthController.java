@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -70,6 +71,29 @@ public class AuthController {
         // Mismo mensaje en todos los casos de error, para no dar pistas
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                 .body(Map.of("error", "Usuario, correo o contraseña incorrectos."));
+    }
+
+    // Renovación de token: recibe un token VÁLIDO y entrega uno nuevo con la expiración reiniciada.
+    // El rol se lee otra vez desde la base de datos, así un cambio de rol se aplica al renovar.
+    @PostMapping("/refresh")
+    @Operation(summary = "Renovar token JWT",
+               description = "Envía el token vigente en el encabezado Authorization (Bearer) y devuelve uno nuevo. "
+                           + "Si el token venció o es inválido responde 401.")
+    public ResponseEntity<?> renovar(@RequestHeader(value = "Authorization", required = false) String authHeader) {
+        if (authHeader != null && authHeader.startsWith("Bearer ")) {
+            String token = authHeader.substring(7);
+            if (jwtUtil.validarToken(token)) {
+                Optional<Usuario> encontrado = usuarioRepository.findByUsername(jwtUtil.extraerUsername(token));
+                if (encontrado.isPresent()) {
+                    Usuario usuario = encontrado.get();
+                    String nuevoToken = jwtUtil.generarToken(usuario.getUsername(), usuario.getRol());
+                    return ResponseEntity.ok(
+                            new LoginResponse(nuevoToken, "Bearer", usuario.getRol(), UsuarioResponse.desde(usuario)));
+                }
+            }
+        }
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                .body(Map.of("error", "Token inválido o vencido. Inicia sesión nuevamente."));
     }
 
     @PostMapping("/register")
